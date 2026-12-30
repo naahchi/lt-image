@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#111827">
+  <title>Crop & Text Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">✂</span><span>Crop <b>&</b> Text Studio</span></div>
+    <div class="top-actions">
+      <button id="resetBtn" class="btn subtle">Reset</button>
+      <button id="downloadBtn" class="btn primary" disabled>Download PNG</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="panel left-panel">
+      <section class="section">
+        <h2>1. फोटो चुनें</h2>
+        <label class="upload" for="fileInput"><span class="upload-icon">＋</span><b>फोटो अपलोड करें</b><small>JPG, PNG, WEBP</small></label>
+        <input id="fileInput" type="file" accept="image/*" hidden>
+      </section>
+
+      <section class="section">
+        <h2>2. Crop साइज</h2>
+        <label class="field-label" for="preset">Preset</label>
+        <select id="preset">
+          <option value="1:1">Square — 1:1</option>
+          <option value="16:9">Landscape — 16:9</option>
+          <option value="9:16">Portrait / Story — 9:16</option>
+          <option value="3:4">Portrait — 3:4</option>
+          <option value="4:5">Instagram Portrait — 4:5</option>
+          <option value="4:3">Landscape — 4:3</option>
+          <option value="3:2">Landscape — 3:2</option>
+          <option value="2:3">Portrait — 2:3</option>
+          <option value="custom">Custom size</option>
+        </select>
+        <div class="dimensions">
+          <label><span>Width (px)</span><input id="widthInput" type="number" min="1" max="10000" value="1080"></label>
+          <span class="cross">×</span>
+          <label><span>Height (px)</span><input id="heightInput" type="number" min="1" max="10000" value="1080"></label>
+        </div>
+        <button id="applySizeBtn" class="btn secondary full">Apply dimensions</button>
+      </section>
+
+      <section class="section image-tools">
+        <h2>3. फोटो एडजस्ट करें</h2>
+        <label class="range-label">Zoom <output id="zoomValue">100%</output></label>
+        <input id="zoom" type="range" min="100" max="400" value="100">
+        <p class="hint">फोटो को क्रॉप एरिया में उंगली / माउस से ड्रैग करें।</p>
+        <button id="centerBtn" class="btn subtle full">Center image</button>
+        <button id="cropBtn" class="btn primary full" disabled>Crop apply करें</button>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <div class="workspace-head">
+        <div><b>Preview</b><span id="sizeReadout">1080 × 1080 px</span></div>
+        <span class="tip">फोटो को ड्रैग करके फ्रेम में सेट करें</span>
+      </div>
+      <div class="stage-wrap">
+        <div id="stage" class="stage empty">
+          <div id="emptyState" class="empty-state"><div class="empty-symbol">▧</div><b>अपनी फोटो यहाँ सेट करें</b><span>पहले फोटो अपलोड करें</span></div>
+          <canvas id="canvas" width="1080" height="1080" aria-label="Crop preview"></canvas>
+          <div id="textLayer"></div>
+        </div>
+      </div>
+      <div class="workspace-foot"><span id="status">कोई फोटो अपलोड नहीं है</span><span>सारा प्रोसेस आपके ब्राउज़र में होता है</span></div>
+    </section>
+
+    <aside class="panel right-panel">
+      <section class="section">
+        <h2>4. Text जोड़ें</h2>
+        <button id="addTextBtn" class="btn primary full" disabled>＋ Add new text</button>
+        <div id="textList" class="text-list"><p class="hint">अभी कोई टेक्स्ट नहीं है।</p></div>
+      </section>
+      <section id="textEditor" class="section editor disabled">
+        <h2>Text settings</h2>
+        <label class="field-label" for="textContent">Text</label>
+        <textarea id="textContent" rows="2" placeholder="अपना टेक्स्ट लिखें" disabled></textarea>
+        <div class="editor-grid">
+          <label>Size <input id="fontSize" type="number" min="8" max="300" value="48" disabled></label>
+          <label>Color <input id="textColor" type="color" value="#ffffff" disabled></label>
+          <label>Font
+            <select id="fontFamily" disabled>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Impact">Impact</option>
+              <option value="Verdana">Verdana</option>
+              <option value="serif">Serif</option>
+            </select>
+          </label>
+          <label>Weight
+            <select id="fontWeight" disabled><option value="700">Bold</option><option value="400">Regular</option></select>
+          </label>
+        </div>
+        <button id="deleteTextBtn" class="btn danger full" disabled>Delete selected text</button>
+      </section>
+      <section class="section">
+        <h2>कैसे इस्तेमाल करें</h2>
+        <ol class="instructions">
+          <li>फोटो अपलोड करें।</li>
+          <li>Ratio या custom width-height चुनें।</li>
+          <li>फोटो को ड्रैग और zoom करके सेट करें।</li>
+          <li>Crop apply करें, फिर कई टेक्स्ट जोड़ें।</li>
+          <li>टेक्स्ट को preview में ड्रैग करें और PNG डाउनलोड करें।</li>
+        </ol>
+      </section>
+    </aside>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
